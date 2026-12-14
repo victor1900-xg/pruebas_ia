@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificador de cursos de certificados de profesionalidad</title>
+<style>
+:root{--ink:#17243a;--muted:#607087;--line:#dce4ee;--bg:#f4f7fb;--blue:#2457a7;--blue2:#eaf1fc;--white:#fff;--green:#16724b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#163d77,#2865b5);color:white;padding:28px 22px}
+header .wrap,main{max-width:1180px;margin:auto}h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 8px}header p{margin:0;color:#e4edfb;max-width:800px}
+main{padding:22px 16px 48px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #17365d0a}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}.holiday-tools{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:14px}.holiday-tools>div{min-width:190px}.holiday-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.holiday-chip{display:inline-flex;align-items:center;gap:7px;background:#fff0ee;color:#8b3028;border:1px solid #f1cbc6;padding:5px 9px;border-radius:20px;font-size:12px}.holiday-chip button{padding:0 4px;background:transparent;color:#8b3028;font-size:16px}
+label{display:block;font-size:13px;font-weight:700;color:#41536c;margin-bottom:6px}input,select{width:100%;padding:11px 12px;border:1px solid #cbd6e4;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+button{border:0;border-radius:9px;padding:11px 16px;font:700 14px system-ui;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#eaf0f8;color:#23436d}button:hover{filter:brightness(.96)}
+.help{font-size:12px;color:var(--muted);margin:7px 0 0}
+.status{margin-top:12px;color:#8a3c20;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:#f7f9fc;border:1px solid var(--line);padding:13px;border-radius:11px}.stat b{display:block;font-size:23px;color:#214f91}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.unit{border:1px solid var(--line);border-radius:11px;padding:13px;margin:8px 0}.unit strong{color:#1e4f91}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pill{font-size:12px;background:var(--blue2);color:#244d87;padding:5px 9px;border-radius:20px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f4fa;color:#344b69;font-size:12px;position:sticky;top:0}td{font-size:13px}.day{white-space:nowrap;font-weight:700;color:#234f8c}.ex{margin:4px 0 0;padding-left:17px}.tag{display:inline-block;font-size:11px;background:#edf5ef;color:#246342;border-radius:5px;padding:2px 6px;margin-bottom:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar input{max-width:320px}.toolbar select{max-width:240px}
+.note{background:#fff8e9;border:1px solid #f0dfb8;padding:12px;border-radius:10px;font-size:13px;color:#684d1b}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media(max-width:800px){.controls{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}header{padding:22px 16px}}
+@media print{body{background:white}.no-print,header .intro{display:none!important}.panel{box-shadow:none;break-inside:avoid}main{max-width:none;padding:0}.tablewrap{overflow:visible}table{min-width:0}th{position:static}td,th{font-size:10px;padding:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Planificador de cursos de formación</h1>
+<p class="intro">Introduce un código de certificado, módulo formativo o unidad formativa para construir una programación con horas diarias configurables, de lunes a viernes y excluyendo los festivos que marques.</p>
+</div></header>
+<main>
+<section class="panel no-print">
+<div class="controls">
+<div><label for="code">Código de certificado, módulo o unidad formativa</label><input id="code" list="codes" value="IFCT0108" placeholder="Ej. IFCT0108, MF1207_1 o UF0465"><datalist id="codes">
+<option>IFCT0108</option><option>MF1207_1</option><option>UF0465</option><option>UF0466</option><option>MF1208_1</option><option>MF1209_1</option><option>MP0098</option></datalist>
+<p class="help">Códigos identificados en el documento adjunto IFCT0108_ficha.pdf.</p></div>
+<div><label for="start">Fecha de inicio</label><input type="date" id="start" value="2027-01-11"></div>
+<div><label for="hours">Horas por jornada</label><select id="hours"><option value="1" >1 hora</option><option value="2" >2 horas</option><option value="3" >3 horas</option><option value="4" >4 horas</option><option value="5" selected>5 horas</option><option value="6" >6 horas</option><option value="7" >7 horas</option><option value="8" >8 horas</option></select></div>
+<div><button id="generate">Generar curso</button></div>
+</div>
+<div class="holiday-tools"><div><label for="holidayDate">Añadir día festivo o no lectivo</label><input type="date" id="holidayDate"></div><button type="button" class="secondary" id="addHoliday">Añadir festivo</button><button type="button" class="secondary" id="clearHolidays">Limpiar festivos</button></div><div class="help">Los festivos añadidos se excluyen del calendario igual que sábados y domingos.</div><div id="holidayList" class="holiday-list"></div>
+<div id="status" class="status" role="status"></div>
+</section>
+<div id="output">
+<section class="panel"><h2>Curso cargado: IFCT0108</h2><p>Operaciones auxiliares de montaje y mantenimiento de sistemas microinformáticos.</p><p>Selecciona «Generar curso» para visualizar la programación completa.</p></section>
+</div>
+<footer>Programación didáctica orientativa. Verifica los contenidos y requisitos con el programa formativo oficial vigente.</footer>
+</main>
+<script>
+const units = [
+{code:"UF0465",name:"Montaje de componentes y periféricos microinformáticos",hours:90,parent:"MF1207_1",goal:"Identificar, preparar, ensamblar y conectar componentes y periféricos microinformáticos siguiendo instrucciones, normas de seguridad y criterios de calidad.",topics:[
+["Introducción al equipo microinformático","Arquitectura básica, funciones de un ordenador, tipos de equipos, componentes internos y periféricos."],
+["Seguridad y prevención en el taller","Riesgos eléctricos y electrostáticos, ESD, ergonomía, orden, limpieza y gestión de residuos."],
+["Herramientas y documentación técnica","Herramientas manuales, consumibles, manuales, fichas técnicas, inventario y partes de trabajo."],
+["Placa base y procesador","Formatos de placa, zócalos, chipset, procesadores, compatibilidad y manipulación segura."],
+["Memoria y almacenamiento","Tipos de RAM, módulos, discos HDD y SSD, interfaces y criterios básicos de compatibilidad."],
+["Alimentación y refrigeración","Fuentes de alimentación, conectores, ventiladores, disipadores y flujo de aire."],
+["Tarjetas y expansión","Tarjetas gráficas, red, sonido, ranuras de expansión y montaje."],
+["Preparación del montaje","Comprobación de componentes, compatibilidad, secuencia de montaje y preparación del chasis."],
+["Montaje de la placa y procesador","Instalación de placa, procesador y sistema de refrigeración según instrucciones."],
+["Instalación de memoria y almacenamiento","Colocación de RAM, unidades de almacenamiento y fijaciones."],
+["Conexiones internas","Cableado de alimentación, datos, panel frontal y organización del cableado."],
+["Periféricos de entrada","Teclados, ratones, escáneres y otros dispositivos: conexión e identificación."],
+["Periféricos de salida","Monitores, impresoras, altavoces y dispositivos de visualización."],
+["Puertos y conectividad","USB, audio, vídeo, red y conectores habituales; identificación y uso."],
+["Montaje de equipos completos","Secuencia de montaje, comprobación visual y cierre del equipo."],
+["Instalación física y entorno","Ubicación, ventilación, alimentación, cableado externo y condiciones ambientales."],
+["Documentación y control de calidad","Registro de componentes, etiquetado, checklist, trazabilidad y comunicación de incidencias."],
+["Práctica integradora de montaje","Montaje guiado de un equipo completo, revisión de conexiones y entrega documentada."]
+]},
+{code:"UF0466",name:"Testeo y verificación de equipos y periféricos microinformáticos",hours:40,parent:"MF1207_1",goal:"Comprobar el funcionamiento de equipos y periféricos, detectar anomalías básicas y documentar los resultados de las pruebas.",topics:[
+["Proceso de verificación inicial","Inspección visual, checklist, conexiones, alimentación y condiciones previas al arranque."],
+["Secuencia de arranque y BIOS/UEFI","POST, mensajes de error, configuración básica y detección de componentes."],
+["Pruebas de memoria y almacenamiento","Comprobaciones básicas de RAM, discos, capacidad, estado y reconocimiento."],
+["Verificación de periféricos","Pruebas de teclado, ratón, monitor, impresora, audio y dispositivos externos."],
+["Herramientas de diagnóstico","Utilidades de sistema, administrador de dispositivos, registros y pruebas funcionales."],
+["Detección y clasificación de incidencias","Síntomas, hipótesis, comprobaciones simples y límites de intervención auxiliar."],
+["Registro de pruebas y resultados","Partes de verificación, evidencias, resultados esperados y observados."],
+["Verificación final integral","Prueba completa del equipo, checklist de aceptación y comunicación de incidencias."]
+]},
+{code:"MF1208_1",name:"Operaciones auxiliares de mantenimiento de sistemas microinformáticos",hours:70,parent:null,goal:"Realizar operaciones auxiliares de mantenimiento preventivo y correctivo básico, siguiendo procedimientos e instrucciones y respetando la seguridad.",topics:[
+["Mantenimiento y ciclo de vida del equipo","Objetivos, tipos de mantenimiento, planificación y registro."],
+["Seguridad para tareas de mantenimiento","Desconexión segura, ESD, protección personal y prevención de daños."],
+["Limpieza exterior e interior","Productos adecuados, útiles, limpieza de carcasa, ventilación y componentes."],
+["Revisión de conexiones y cableado","Conectores, cables, fijaciones, identificación y sustitución guiada."],
+["Mantenimiento de periféricos","Limpieza, consumibles, comprobaciones y cuidados de periféricos."],
+["Sistemas operativos: conceptos de soporte","Elementos básicos, cuentas, configuración y tareas auxiliares autorizadas."],
+["Actualizaciones y software de utilidad","Actualizaciones, instalación autorizada, desinstalación y control de versiones."],
+["Almacenamiento y copias de seguridad","Tipos de copia, soportes, buenas prácticas y verificación de copias."],
+["Protección y seguridad básica","Antivirus, actualizaciones, contraseñas, navegación segura y prevención de malware."],
+["Incidencias habituales de hardware","Síntomas, comprobaciones básicas, sustitución autorizada y escalado."],
+["Incidencias habituales de software","Errores comunes, diagnóstico inicial, registros y recuperación guiada."],
+["Mantenimiento preventivo planificado","Calendario, listas de comprobación, periodicidad y evidencias."],
+["Documentación y atención de incidencias","Registro, clasificación, comunicación con usuarios y seguimiento."],
+["Práctica de mantenimiento integral","Planificar y ejecutar mantenimiento preventivo, comprobar y documentar resultados."]
+]},
+{code:"MF1209_1",name:"Operaciones auxiliares con tecnologías de la información y la comunicación",hours:90,parent:null,goal:"Utilizar aplicaciones y servicios básicos de tecnologías de la información y la comunicación para realizar tareas habituales de usuario.",topics:[
+["Entorno de trabajo digital","Puesto informático, sistema operativo, escritorio, ventanas y organización."],
+["Gestión de archivos y carpetas","Crear, copiar, mover, renombrar, buscar y organizar información."],
+["Tipos de archivos y formatos","Extensiones, asociaciones, compresión y compatibilidad."],
+["Procesador de textos: primeros pasos","Interfaz, documentos, edición, selección y formato básico."],
+["Documentos estructurados","Párrafos, listas, tablas, encabezados, imágenes y configuración de página."],
+["Hojas de cálculo: fundamentos","Celdas, filas, columnas, formatos, fórmulas sencillas y referencias."],
+["Tablas y gráficos básicos","Ordenación, filtros, funciones sencillas y representación de datos."],
+["Presentaciones digitales","Diapositivas, diseños, texto, imágenes y reglas de legibilidad."],
+["Internet y navegación","Navegadores, direcciones, pestañas, marcadores y búsqueda eficaz."],
+["Correo electrónico","Mensajes, destinatarios, adjuntos, carpetas y normas de comunicación."],
+["Comunicación y colaboración en línea","Videoconferencia, calendarios, documentos compartidos y netiqueta."],
+["Seguridad y privacidad digital","Datos personales, permisos, phishing, contraseñas y protección de dispositivos."],
+["Servicios en la nube","Almacenamiento, sincronización, compartir archivos y control de permisos."],
+["Gestión de información","Búsqueda, selección, evaluación de fuentes y organización de contenidos."],
+["Accesibilidad y buenas prácticas","Accesibilidad básica, ergonomía, productividad y uso responsable."],
+["Resolución de problemas de usuario","Conectividad, impresoras, archivos, aplicaciones y solicitud de soporte."],
+["Tareas integradas de oficina","Elaboración de documentos, hojas de cálculo y presentaciones para un caso práctico."],
+["Proyecto TIC y evaluación práctica","Resolver un supuesto completo usando herramientas TIC y entregar evidencias."]
+]},
+{code:"MP0098",name:"Módulo de prácticas profesionales no laborales",hours:80,parent:null,goal:"Aplicar en un entorno profesional las operaciones auxiliares de montaje, verificación, mantenimiento y uso de herramientas TIC, bajo supervisión.",topics:[
+["Acogida y organización del puesto","Conocer el centro de trabajo, funciones, normas internas y organización del taller."],
+["Prevención y seguridad en el entorno real","Aplicar normas de seguridad, ESD, orden, limpieza y gestión ambiental."],
+["Recepción e inventario de equipos","Identificar equipos, registrar entradas, etiquetar y comprobar accesorios."],
+["Preparación de materiales y herramientas","Seleccionar herramientas, componentes y documentación para una orden de trabajo."],
+["Montaje supervisado de componentes","Realizar operaciones de montaje siguiendo procedimientos de la empresa."],
+["Conexión de periféricos y cableado","Instalar periféricos, conectar cables y ordenar el puesto."],
+["Pruebas de funcionamiento","Ejecutar comprobaciones indicadas y registrar resultados."],
+["Mantenimiento preventivo","Limpiar, revisar y mantener equipos conforme al plan de trabajo."],
+["Atención inicial de incidencias","Recoger síntomas, registrar solicitudes y derivar al responsable."],
+["Operaciones auxiliares de software","Realizar tareas autorizadas de configuración, actualización y soporte."],
+["Uso de aplicaciones TIC","Utilizar herramientas ofimáticas, correo y sistemas de gestión del centro."],
+["Documentación técnica","Completar partes de trabajo, inventarios, listas de comprobación e informes."],
+["Calidad y comunicación profesional","Aplicar instrucciones, informar de avances y comunicar incidencias."],
+["Trabajo en equipo y organización","Coordinar tareas, respetar plazos y mantener el puesto operativo."],
+["Tarea integrada supervisada","Desarrollar una orden de trabajo de principio a fin con supervisión."],
+["Evaluación y cierre de prácticas","Revisar evidencias, valorar competencias y elaborar memoria de actividades."]
+]}
+];
+const cert={code:"IFCT0108",name:"Operaciones auxiliares de montaje y mantenimiento de sistemas microinformáticos",total:370,modules:[
+{code:"MF1207_1",name:"Operaciones auxiliares de montaje de componentes informáticos",hours:130,unitCodes:["UF0465","UF0466"]},
+{code:"MF1208_1",name:"Operaciones auxiliares de mantenimiento de sistemas microinformáticos",hours:70,unitCodes:[]},
+{code:"MF1209_1",name:"Operaciones auxiliares con tecnologías de la información y la comunicación",hours:90,unitCodes:[]},
+{code:"MP0098",name:"Módulo de prácticas profesionales no laborales",hours:80,unitCodes:[]}
+]};
+const $=id=>document.getElementById(id);
+const holidays=new Set();
+function weekday(date){let d=new Date(date+"T12:00:00");return d.getDay()!==0&&d.getDay()!==6&&!holidays.has(date)}
+function nextWorkday(date){let d=new Date(date+"T12:00:00");while(!weekday(d.toISOString().slice(0,10)))d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)}
+function addWorkday(date){let d=new Date(date+"T12:00:00");d.setDate(d.getDate()+1);return nextWorkday(d.toISOString().slice(0,10))}
+function renderHolidays(){const box=$("holidayList");box.innerHTML=[...holidays].sort().map(d=>`<span class="holiday-chip">${fmt(d)} <button type="button" aria-label="Eliminar festivo ${d}" data-date="${d}">×</button></span>`).join("")||'<span class="help">No hay festivos añadidos.</span>';box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{holidays.delete(b.dataset.date);renderHolidays()}))}
+function fmt(date){return new Date(date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}
+function buildSegments(code){
+ if(code==="IFCT0108") return units;
+ if(code==="MF1207_1") return units.filter(u=>u.parent==="MF1207_1");
+ if(code==="UF0465"||code==="UF0466") return units.filter(u=>u.code===code);
+ if(["MF1208_1","MF1209_1","MP0098"].includes(code)) return units.filter(u=>u.code===code);
+ return null;
+}
+function makeLesson(unit,topic,index,dayNo,date){
+ const [title,detail]=topic;
+ const isPractice=unit.code==="MP0098";
+ const ex1=isPractice?`En el puesto de trabajo, realiza la tarea «${title.toLowerCase()}» siguiendo el procedimiento interno. Registra los pasos, herramientas utilizadas y medidas de seguridad.`:`Resuelve un supuesto práctico sobre «${title.toLowerCase()}»: identifica los materiales o recursos necesarios, describe el procedimiento correcto y justifica dos medidas de seguridad o calidad.`;
+ const ex2=isPractice?`Completa una evidencia profesional relacionada con «${title.toLowerCase()}» (parte de trabajo, checklist o inventario) y explica qué comunicarías a la persona responsable.`:`Elabora una ficha, esquema o checklist de «${title.toLowerCase()}» con al menos cinco elementos. Después analiza un error frecuente y propone cómo prevenirlo o detectarlo.`;
+ return {day:dayNo,date,unit:unit.code,unitName:unit.name,title,detail,goal:unit.goal,exercises:[ex1,ex2]};
+}
+function render(){
+ const code=$("code").value.trim().toUpperCase();
+ const start=$("start").value;
+ const hoursPerDay=Number($("hours").value);
+ const segments=buildSegments(code);
+ if(!segments){$("status").textContent="Código no localizado en el documento disponible. Prueba IFCT0108, MF1207_1, UF0465, UF0466, MF1208_1, MF1209_1 o MP0098.";return}
+ if(!start){$("status").textContent="Selecciona una fecha de inicio.";return}
+ const lessons=[];let date=nextWorkday(start),day=1;
+ segments.forEach(unit=>{
+   let remaining=unit.hours,topicIndex=0;
+   while(remaining>0){
+     const sessionHours=Math.min(hoursPerDay,remaining);
+     const topic=unit.topics[topicIndex%unit.topics.length];
+     const lesson=makeLesson(unit,topic,topicIndex,day,date);
+     lesson.hours=sessionHours;
+     lessons.push(lesson);
+     remaining-=sessionHours;topicIndex++;day++;date=addWorkday(date);
+   }
+ });
+ const totalHours=segments.reduce((s,u)=>s+u.hours,0);
+ const end=lessons[lessons.length-1].date;
+ const moduleName=code==="IFCT0108"?cert.name:segments.length===1?segments[0].name:cert.modules.find(m=>m.code===code)?.name||"Módulo formativo";
+ const days=lessons.length;
+ const unitsHtml=segments.map(u=>`<div class="unit"><strong>${u.code}</strong> · ${u.name}<div class="pills"><span class="pill">${u.hours} horas</span><span class="pill">${Math.ceil(u.hours/hoursPerDay)} jornadas</span></div><p>${u.goal}</p><h3>Guía de contenidos propuesta</h3><ol>${u.topics.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join("")}</ol></div>`).join("");
+ const rows=lessons.map(l=>`<tr data-search="${(l.unit+" "+l.unitName+" "+l.title+" "+l.detail).toLowerCase()}"><td class="day">${l.day}<br>${fmt(l.date)}<br><span class="tag">${l.hours} h</span></td><td><span class="tag">${l.unit}</span><br><b>${l.unitName}</b></td><td><b>${l.title}</b><br>${l.detail}<br><small><b>Objetivo:</b> ${l.goal}</small></td><td><ol class="ex">${l.exercises.map(e=>`<li>${e}</li>`).join("")}</ol></td></tr>`).join("");
+ const moduleBreakdown=segments.map(u=>`<li><b>${u.code}</b> — ${u.name}: ${u.hours} h (${Math.ceil(u.hours/hoursPerDay)} jornadas)</li>`).join("");
+ $("status").textContent="";
+ $("output").innerHTML=`
+ <section class="panel"><h2>${code} · ${moduleName}</h2><p>${code==="IFCT0108"?"Certificado de profesionalidad de nivel 1. Familia profesional: Informática y Comunicaciones. Área: Sistemas y telemática.":"Programación del módulo o unidad formativa seleccionada."}</p>
+ <div class="stats"><div class="stat"><b>${totalHours} h</b><span>Duración total programada</span></div><div class="stat"><b>${days}</b><span>Jornadas de ${hoursPerDay} ${hoursPerDay===1?"hora":"horas"}</span></div><div class="stat"><b>${fmt(start)}</b><span>Fecha de inicio</span></div><div class="stat"><b>${fmt(end)}</b><span>Fecha de finalización</span></div></div>
+ <div class="pills"><span class="pill">${hoursPerDay} ${hoursPerDay===1?"hora":"horas"} por jornada</span><span class="pill">Lunes a viernes</span><span class="pill">2 ejercicios por jornada</span><span class="pill">Festivos excluidos: ${holidays.size}</span></div></section>
+ <section class="panel"><h2>1. Estructura del curso</h2><ul>${moduleBreakdown}</ul><p><b>Distribución:</b> ${totalHours} horas a ${hoursPerDay} ${hoursPerDay===1?"hora":"horas"} por jornada = ${days} jornadas lectivas. La última jornada de cada módulo puede tener menos horas para respetar su duración exacta.</p><p><b>Festivos excluidos:</b> ${[...holidays].sort().map(fmt).join(", ")||"Ninguno"}.</p></section>
+ <section class="panel"><h2>2. Guía didáctica y temario</h2><p>Contenidos desarrollados como propuesta didáctica a partir de la denominación y duración de cada unidad o módulo que aparecen en la ficha adjunta.</p>${unitsHtml}</section>
+ <section class="panel"><h2>3. Programación diaria: clases y ejercicios</h2><div class="toolbar no-print"><input id="filter" placeholder="Buscar tema, unidad o contenido…"><select id="unitFilter"><option value="">Todas las unidades</option>${segments.map(u=>`<option value="${u.code}">${u.code}</option>`).join("")}</select><button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button><button class="secondary" id="csv">Exportar CSV</button></div>
+ <div class="tablewrap"><table id="lessons"><thead><tr><th>Jornada / fecha</th><th>Unidad</th><th>Clase del día (${hoursPerDay} h máx.)</th><th>Dos ejercicios prácticos</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+ <section class="panel"><h2>4. Orientaciones metodológicas y evaluación</h2><div class="two"><div><h3>Metodología propuesta</h3><ul><li>Explicación inicial y demostración guiada.</li><li>Práctica individual o por parejas con instrucciones.</li><li>Resolución de casos y situaciones habituales.</li><li>Puesta en común, corrección y reflexión final.</li><li>Registro de evidencias y seguimiento del progreso.</li></ul></div><div><h3>Evaluación propuesta</h3><ul><li>Observación directa mediante listas de cotejo.</li><li>Corrección de los dos ejercicios diarios.</li><li>Pruebas prácticas y resolución de incidencias.</li><li>Revisión de documentación y productos entregados.</li><li>Evaluación final integradora según resultados de aprendizaje.</li></ul></div></div></section>
+ <section class="panel"><h2>5. Recursos y organización</h2><ul><li>Aula de informática y, para montaje/mantenimiento, aula-taller de equipos microinformáticos.</li><li>Equipos, componentes, periféricos, herramientas adecuadas y material de protección ESD.</li><li>Manuales técnicos, fichas de trabajo, checklists y software de diagnóstico o productividad.</li><li>Registro de asistencia, actividades, incidencias y evidencias de evaluación.</li></ul><div class="note"><b>Alcance documental:</b> la ficha adjunta (página 1) acredita los códigos, denominaciones y horas. No incluye el desarrollo oficial de contenidos de las unidades. Los temas, secuencias de clase, ejercicios y criterios metodológicos de esta aplicación son una propuesta orientativa y no sustituyen al programa formativo oficial ni a sus criterios de evaluación.</div></section>`;
+ $("filter").addEventListener("input",filterRows);$("unitFilter").addEventListener("change",filterRows);
+ $("csv").addEventListener("click",()=>downloadCSV(lessons,code));
+}
+function filterRows(){const q=$("filter").value.toLowerCase(),u=$("unitFilter").value;document.querySelectorAll("#lessons tbody tr").forEach(tr=>{tr.hidden=!(tr.dataset.search.includes(q)&&(!u||tr.querySelector(".tag").textContent===u))})}
+function downloadCSV(lessons,code){const esc=s=>'"'+String(s).replaceAll('"','""')+'"';const lines=[["Jornada","Fecha","Horas de la jornada","Código","Unidad","Tema de clase","Contenidos","Ejercicio 1","Ejercicio 2"].map(esc).join(";")];lessons.forEach(l=>lines.push([l.day,l.date,l.hours,l.unit,l.unitName,l.title,l.detail,...l.exercises].map(esc).join(";")));const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=code+"_programacion.csv";a.click();URL.revokeObjectURL(a.href)}
+$("addHoliday").addEventListener("click",()=>{const d=$("holidayDate").value;if(!d){$("status").textContent="Selecciona una fecha para añadirla como festivo.";return}holidays.add(d);$("holidayDate").value="";$("status").textContent="";renderHolidays()});
+$("clearHolidays").addEventListener("click",()=>{holidays.clear();renderHolidays()});
+$("generate").addEventListener("click",render);
+renderHolidays();
+render();
+</script>
+</body></html>
